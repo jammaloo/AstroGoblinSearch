@@ -53,6 +53,11 @@ yt-dlp -U                                # ensure yt-dlp is up to date
 curl -fsSL https://deno.land/install.sh | sh   # installs ~/.deno/bin/deno
 ```
 
+If yt-dlp reports `addOnDisposeCallback is not a function` while solving a
+YouTube challenge, update to [yt-dlp 2026.11.23](https://github.com/yt-dlp/yt-dlp/issues/18123)
+or newer. Update the executable on the indexer's `PATH` (`$HOME/.local/bin/yt-dlp`
+on the cron host). The next indexer run automatically retries failed videos.
+
 faster-whisper downloads the model from HuggingFace on first run
 (`~/.cache/huggingface`, ~3 GB for `large-v3`).
 
